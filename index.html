@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101117">
+<title>SkillDNA · Skill Atlas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#map"><span>✳</span> SkillDNA</a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace">
+    <a href="#map" data-page="map"><i>⌘</i> Skill map</a>
+    <a href="#evidence" data-page="evidence"><i>▤</i> Evidence library</a>
+    <a href="#roles" data-page="roles"><i>◎</i> Career paths</a>
+  </nav>
+  <div class="sidebar-note"><span class="dot"></span> Browser workspace</div>
+</aside>
+<main>
+  <header class="top"><span>Workspace <b>/</b> <strong id="breadcrumb">Skill map</strong></span><button class="primary" id="open-import">＋ Add evidence</button></header>
+  <div id="view"></div>
+</main>
+<dialog id="import-dialog">
+  <form id="import-form">
+    <div class="dialog-title"><div><p class="eyebrow">EVIDENCE LIBRARY</p><h2>Add evidence</h2></div><button type="button" id="close-import" class="icon-button" aria-label="Close">×</button></div>
+    <label>Source type<select id="source-type"><option value="Project">Project or report</option><option value="Coursework">Coursework</option><option value="GitHub">Public GitHub repository</option></select></label>
+    <div id="text-inputs">
+      <label>Title<input id="source-title" placeholder="e.g. Delivery time model"></label>
+      <label>Paste source text<textarea id="source-text" rows="5" placeholder="Paste a README, report excerpt, or coursework notes."></textarea></label>
+      <label>Or select a text file<input type="file" id="source-file" accept=".txt,.md,.csv,.json,.py,.js,.ts,.yaml,.yml"></label>
+    </div>
+    <label id="repo-label" hidden>Repository URL<input id="repo" placeholder="https://github.com/owner/project"></label>
+    <p id="form-message" role="status"></p>
+    <button class="primary" id="analyze" type="submit">Analyze evidence</button>
+  </form>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
